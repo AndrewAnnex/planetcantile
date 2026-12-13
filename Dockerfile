@@ -23,11 +23,31 @@ RUN pip download --no-cache-dir --prefer-binary --dest /wheels setuptools wheel 
 # Install from the local wheel cache with network access disabled.
 RUN --network=none pip install --no-cache-dir --no-index --find-links /wheels ".[app]"
 
+# The placeholder leaves an empty __init__.py in build/. setuptools would keep it instead of the
+# real one, whose timestamp is older, so it is removed here along with its build output.
+RUN rm -rf build src
+
 COPY src/ ./src/
 # Network-isolated install prevents the package from fetching additional dependencies at install time.
 RUN --network=none pip install --no-cache-dir --no-index --find-links /wheels --no-deps .
 
-# Stage 2: production
+# Test stage: built only with --target test, and not part of the server image.
+#   docker build --no-cache --pull --target test -t planetcantile-test .
+#   docker run --rm --network none --cap-drop ALL planetcantile-test
+FROM builder AS test
+
+# rasterio needs system libexpat, as in the server stage.
+RUN apt-get update && apt-get install -y --no-install-recommends libexpat1 && rm -rf /var/lib/apt/lists/*
+
+# It follows the builder's pattern: it downloads with network access, then installs without it.
+RUN pip download --no-cache-dir --prefer-binary --dest /wheels ".[dev,app]"
+RUN --network=none pip install --no-cache-dir --no-index --find-links /wheels ".[dev,app]"
+
+COPY tests/ ./tests/
+USER nobody
+CMD ["python", "-m", "pytest", "-p", "no:cacheprovider", "."]
+
+# Production stage: it stays last so that a plain `docker build .` produces the server image.
 FROM python:3.12-slim AS server
 
 # rasterio's manylinux wheel bundles GDAL/PROJ but requires system libexpat at runtime.

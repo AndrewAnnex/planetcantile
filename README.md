@@ -54,7 +54,7 @@ A TileMatrixSet defines how a spatial area (like a planet) is divided into a hie
 
 ### Prerequisites
 
-- Python 3.10 or higher
+- Python 3.10 or higher for the library; the web application and development tools need Python 3.11 or higher
 - Pip package manager
 
 ### Installation
@@ -194,6 +194,17 @@ networks:
 ```
 
 No ports are exposed. Planetcantile is reachable only from services on the same network, via `http://planetcantile:8000`.
+
+### Testing and updating dependencies
+
+The tests run in Docker, without installing packages on your computer:
+
+```bash
+docker build --no-cache --pull --target test -t planetcantile-test .
+docker run --rm --network none --cap-drop ALL planetcantile-test
+```
+
+`--no-cache --pull` picks up the newest versions that `pyproject.toml` allows. On every push and pull request, GitHub Actions also runs the tests and checks the dependencies for known vulnerabilities with `pip-audit`.
 
 ## Usage
 

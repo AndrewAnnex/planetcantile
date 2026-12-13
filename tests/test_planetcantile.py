@@ -163,9 +163,10 @@ def test_mars_web_mercator():
     assert mars_tile.y == earth_tile.y
     assert mars_tile.z == earth_tile.z == 3
     # test something here
-    assert 'axis order change' in mars_tms_wm_sphere._from_geographic.description
-    assert 'axis order change' in mars_tms_wm_geocen._from_geographic.description
-    assert 'axis order change' in mars_tms_wm_geogra._from_geographic.description
+    # PROJ words this as "axis order change" or, in newer versions, "axis order normalized"
+    for mars_tms in (mars_tms_wm_sphere, mars_tms_wm_geocen, mars_tms_wm_geogra):
+        description = mars_tms._from_geographic.description
+        assert 'axis order change' in description or 'axis order normalized' in description
 
 
 def test_mars_north_pole():
