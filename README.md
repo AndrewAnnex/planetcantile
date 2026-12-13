@@ -54,7 +54,7 @@ A TileMatrixSet defines how a spatial area (like a planet) is divided into a hie
 
 ### Prerequisites
 
-- Python 3.10 or higher
+- Python 3.10 or higher for the library; the web application and development tools need Python 3.11 or higher
 - Pip package manager
 
 ### Installation

@@ -1,6 +1,6 @@
 [project]
 name = "planetcantile"
-version = "0.6.0"
+version = "0.7.0"
 description = "TMS tilesets for Planets"
 authors = [
     {name = "Andrew Annex", email = "ama6fy@virginia.edu"}
@@ -28,20 +28,20 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "spiceypy",
-    "titiler.application >=2.0.2,<3",
-    "pillow",
-    "pytest >=8.3.0",
-    "httpx2",  # used by the TestClient in tests/test_app.py
-    "planet-crs-registry-client"
+    "spiceypy >=8.4.0",
+    "titiler.application >=2.5.0,<3",
+    "pillow >=13.0.0",
+    "pytest >=9.2.0",
+    "httpx2 >=2.18.1",  # used by the TestClient in tests/test_app.py
+    "planet-crs-registry-client >=0.1.0"
 ]
 app = [
-    "titiler.application >=2.0.2,<3",
-    "rio_tiler >=7.2.0",
-    "starlette",
-    "pillow",
-    "fastapi",
-    "uvicorn",
+    "titiler.application >=2.5.0,<3",
+    "rio_tiler >=9.6.1",
+    "starlette >=1.10.0",
+    "pillow >=13.0.0",
+    "fastapi >=0.168.0",
+    "uvicorn >=0.56.0",
 ]
 
 [project.urls]
