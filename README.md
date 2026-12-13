@@ -195,6 +195,17 @@ networks:
 
 No ports are exposed. Planetcantile is reachable only from services on the same network, via `http://planetcantile:8000`.
 
+### Testing and updating dependencies
+
+The tests run in Docker, without installing packages on your computer:
+
+```bash
+docker build --no-cache --pull --target test -t planetcantile-test .
+docker run --rm --network none --cap-drop ALL planetcantile-test
+```
+
+`--no-cache --pull` picks up the newest versions that `pyproject.toml` allows. On every push and pull request, GitHub Actions also runs the tests and checks the dependencies for known vulnerabilities with `pip-audit`.
+
 ## Usage
 
 ### Option 1: Using the Web API
