@@ -32,6 +32,7 @@ dev = [
     "titiler.application >=2.0.2,<3",
     "pillow",
     "pytest >=8.3.0",
+    "httpx2",  # used by the TestClient in tests/test_app.py
     "planet-crs-registry-client"
 ]
 app = [
